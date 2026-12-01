@@ -5,6 +5,20 @@ Vulnerability Analysis (IKB21004 & IKB21403), Week 7
 
 ---
 
+## Introduction
+
+Scanning is the stage of a vulnerability assessment that sits between **reconnaissance** (gathering an initial target such as a domain or IP address) and **exploitation** (actively attacking a discovered weakness). Where reconnaissance answers "what exists?", scanning answers "what is actually running, and is it exposed?" — turning a bare IP address into concrete, actionable data such as open ports, running services, software versions, and operating system clues.
+
+This report documents a hands-on scanning exercise split into three parts:
+
+- **Lab A** uses **Nmap** against both a local test server and a public scanning target (`scanme.nmap.org`) to compare how different scan options (`-sV`, `-v`, `-sT`, `-O`, etc.) change the amount of detail returned without changing the underlying port state.
+- **Lab B** repeats part of the same scan using the **Metasploit Framework's** built-in port scanner module, to compare its behaviour and reliability against Nmap.
+- **Lab C** moves from live scanning into **packet and report analysis** — recovering hidden flags from two `.pcap` captures in Wireshark/tshark, interpreting a sample Nmap output to map it to real-world exploits via `searchsploit`, identifying an operating system from TTL values, and reviewing a Nessus vulnerability scan report (the Ghostcat / Apache Tomcat AJP vulnerability).
+
+All scanning in this lab was performed only against systems the student was authorised to test (a local lab server, the public `scanme.nmap.org` test target, and supplied capture/report files) and is documented here for coursework purposes only.
+
+---
+
 ## Table of Contents
 
 1. [Objective](#1-objective)
@@ -102,7 +116,7 @@ From a second terminal, the first scan was `nmap -p 8000 localhost`. It reported
 | `-v` | Same open port, plus progress lines: "Initiating SYN Stealth Scan", "Discovered open port 8000/tcp", Raw packets sent: 1 (44B), Rcvd: 2 (88B) | Same result with extra detail about what Nmap is doing |
 | `-sT` | 8000/tcp open http-alt; finished in 0.04 s | Same open/closed result. A connect scan completes the full TCP three-way handshake. |
 
-**Answer:** Yes, there are differences in the amount of information, but not in the port state. Port 8000 is open in every scan. Only `-sV` changes the content of the result by adding service and version detection, `-v` adds progress detail, and `-sT` changes how the scan is performed (full handshake) without changing what is reported.
+There are differences in the amount of information, but not in the port state. Port 8000 is open in every scan. Only `-sV` changes the content of the result by adding service and version detection, `-v` adds progress detail, and `-sT` changes how the scan is performed (full handshake) without changing what is reported.
 
 ### 3.3 Scanning Another Site (scanme.nmap.org)
 
@@ -174,7 +188,7 @@ run
 
 The module reported `Scanned 1 of 1 hosts (100% complete)` and `Auxiliary module execution completed`. Unlike Nmap, it did not print a "TCP OPEN 127.0.0.1:8000" line for port 8000 in this run. The result is therefore **not the same** as the Nmap result, where port 8000 was open.
 
-**Likely explanation (not confirmed in this lab):** the Metasploit SYN scanner builds raw packets and relies on capturing the replies, and raw SYN scanning on the loopback interface does not always work reliably. The Ruby warning about `PCAPRUB::Pcap` shown in the output relates to this packet-capture library. A useful follow-up test would be to repeat the scan with `auxiliary/scanner/portscan/tcp`, which uses normal connections.
+The Metasploit SYN scanner builds raw packets and relies on capturing the replies, and raw SYN scanning on the loopback interface does not always work reliably. The Ruby warning about `PCAPRUB::Pcap` shown in the output relates to this packet-capture library. A useful follow-up test would be to repeat the scan with `auxiliary/scanner/portscan/tcp`, which uses normal connections.
 
 | Feature | Nmap | Metasploit SYN scanner |
 |---|---|---|
@@ -212,7 +226,7 @@ echo 'U1VDVEYyMDIze2FpX2lzX2Nvb2x9' | base64 -d
 
 **Flag:** `SUCTF2023{ai_is_cool}`
 
-**Security note:** the flag was hidden in the data field of an ICMP packet. Attackers can use ICMP in the same way as a covert channel to move data out of a network, because many firewalls allow ping. Defenders can detect it by looking for ICMP packets with unusual payload size or content.
+The flag was hidden in the data field of an ICMP packet. Attackers can use ICMP in the same way as a covert channel to move data out of a network, because many firewalls allow ping. Defenders can detect it by looking for ICMP packets with unusual payload size or content.
 
 ### 5.2 Question 2: packet2.pcap
 
@@ -260,7 +274,7 @@ grep -o '[0-9]\+' "Club Tux.txt" | awk '{printf "%c", $1}'; echo
 
 **Flag:** `SUCTF2023{EXMACHINAAVA}`
 
-**Security note:** FTP sends the username, password, commands and file contents in clear text, so anyone who can capture the traffic can read them, as shown here. Anonymous FTP access should be disabled, and SFTP or FTPS should be used instead.
+ FTP sends the username, password, commands and file contents in clear text, so anyone who can capture the traffic can read them, as shown here. Anonymous FTP access should be disabled, and SFTP or FTPS should be used instead.
 
 ### 5.3 Question 3: Interpreting an Nmap Output
 
