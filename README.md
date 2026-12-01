@@ -360,6 +360,10 @@ Different operating systems start with different default Time To Live (TTL) valu
 
 `Network_Scan.nessus` was analysed. The file contains one scanned host, `192.168.232.139`, with **9 Critical, 7 High, 30 Medium, 6 Low and 131 Info** findings. The finding named **Apache Tomcat AJP Connector Request Injection (Ghostcat)**, plugin 134862, was examined.
 
+![Parsing Network_Scan.nessus for Ghostcat and running searchsploit](Screenshots/ss23.png)
+
+*Figure 23: Parsing Network_Scan.nessus for Ghostcat and running searchsploit*
+
 | Question | Answer |
 |---|---|
 | 1. Affected port | 8009 |
