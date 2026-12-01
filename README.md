@@ -1,4 +1,6 @@
 # Lab 6: Scanning
+NAME: AMIERA DHALINA BINTI HAMI FAZLI
+CLASS:LO1-BO1
 
 **Network and Port Scanning, Packet Analysis and Vulnerability Interpretation**
 Vulnerability Analysis (IKB21004 & IKB21403), Week 7
