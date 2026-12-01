@@ -370,7 +370,7 @@ Different operating systems start with different default Time To Live (TTL) valu
 
 **Impact and fix:** an unauthenticated attacker who can reach port 8009 can read files from the web application, such as configuration files, and if file upload is possible this can lead to remote code execution. The fix is to require authorisation on the AJP connector, bind it to localhost or disable it if unused, and upgrade Tomcat to 7.0.100, 8.5.51, 9.0.31 or later.
 
-*(Screenshot of the Ghostcat finding from the Nessus import — host 192.168.232.139, Vulnerabilities, Ghostcat, plugin 134862 — not included in this capture set.)*
+
 
 ---
 
