@@ -382,8 +382,7 @@ Different operating systems start with different default Time To Live (TTL) valu
 
 ## 6. Conclusion
 
-This lab showed how scanning moves from basic discovery to detailed information. Nmap identified open ports and, with `-sV`, the real service and version, while different options changed the detail and speed of the scan but not the port state. The Metasploit SYN scanner did not list the open port on localhost in this run, which showed that different tools can give different results and that results should be verified with a second method. Packet analysis recovered two flags: one hidden in an ICMP payload and Base64 encoded, and one reached through an FTP transfer and a symbol cipher. The interpretation tasks showed how versions such as vsftpd 2.3.4 and an unpatched Windows 7 SMB service map directly to known exploits, and how the TTL value and a Nessus report help identify an operating system and prioritise vulnerabilities such as Ghostcat. **Scanning must only be done on systems that the tester is authorised to test.**
-
+This lab showed how scanning moves from basic discovery to detailed information. Nmap identified open ports and, with `-sV`, the real service and version, while different options changed the detail and speed of the scan but not the port state. The Metasploit SYN scanner did not list the open port on localhost in this run, which showed that different tools can give different results and that results should be verified with a second method. Packet analysis recovered two flags: one hidden in an ICMP payload and Base64 encoded, and one reached through an FTP transfer and a symbol cipher. The interpretation tasks showed how versions such as vsftpd 2.3.4 and an unpatched Windows 7 SMB service map directly to known exploits, and how the TTL value and a Nessus report help identify an operating system and prioritise vulnerabilities such as Ghostcat.
 ---
 
 ## 7. References
